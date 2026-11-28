@@ -224,18 +224,18 @@ def registrasi_akun(id_akun, nama):
 
 def registrasi(daftar_akun, id_akun, nama):
     if nama == "":
-        return (False, "nama kosong", daftar_akun)
+        return (False, "nama lu kosong", daftar_akun)
     elif cek_registerd_id(daftar_akun, id_akun):
         return (False, "ID sudah digunakan", daftar_akun)
     else:
-        return (True, "registrasi berhasil",
+        return (True, "registrasi berhasil boy",
                 add_akun(daftar_akun, registrasi_akun(id_akun, nama)))
 
 def login(daftar_akun, id_akun):
     if cek_registerd_id(daftar_akun, id_akun):
         return (True, "login berhasil", cari_akun(daftar_akun, id_akun))
     else:
-        return (False, "ID tidak terdaftar", None)
+        return (False, "ID tidak terdaftar bre", None)
 
 
 
@@ -276,7 +276,7 @@ def ganti_paket(akun, paket_baru):
     elif paket_baru == paket_gratis():
         return (True, "beralih ke paket gratis", catat(kembali_gratis(akun), "ke_gratis"))
     elif paket_baru == paket_premium():
-        return (False, "paket premium memerlukan pembayaran atau kupon", akun)
+        return (False, "Paket premium harus beli atau ga dari kupon bre", akun)
     else:
         return (False, "paket tidak dikenal", akun)
 
@@ -296,9 +296,9 @@ def hitung_kuota_chat(pesan):
 
 def kirim_chat(akun, pesan):
     if hitung_kuota_chat(pesan) == 0:
-        return (False, "pesan kosong", akun)
+        return (False, "pesan lu kosong", akun)
     elif hitung_kuota_chat(pesan) > take_kuota(akun):
-        return (False, "kuota tidak mencukupi", akun)
+        return (False, "kuota lu udah limit boy, beli dlu sana ", akun)
     else:
         return (True, buat_jawaban(pesan),
                 catat(set_kuota(akun, take_kuota(akun) - hitung_kuota_chat(pesan)),
@@ -330,9 +330,9 @@ def reedem_kupon_paket(akun):
     if not akun_gratis(akun):
         return (False, "kupon hanya bisa dipakai saat paket gratis", akun)
     elif not owning_kupon_paket(akun):
-        return (False, "tidak memiliki kupon paket", akun)
+        return (False, "Lu ga punya kupon paket", akun)
     else:
-        return (True, "premium aktif lewat kupon paket",
+        return (True, "premium lu aktif lewat kupon paket bre",
                 catat(jadikan_premium(set_kupon_paket(akun, take_kupon_paket(akun) - 1)),
                       "reedem_kupon_paket"))
 
@@ -360,9 +360,9 @@ def tambah_reset_kupon(akun):
 
 def reedem_kupon_reset(akun):
     if not owning_kupon_reset(akun):
-        return (False, "tidak memiliki kupon reset", akun)
+        return (False, "lu ga punya kupon reset", akun)
     elif kuota_full(akun):
-        return (False, "kuota masih penuh", akun)
+        return (False, "kuota lu masih penuh", akun)
     else:
         return (True, "kuota dipulihkan",
                 catat(set_waktu_periode(
@@ -443,7 +443,7 @@ def maju_rekursif(akun, sisa):
 
 def maju(akun, jumlah_jam):
     if jumlah_jam < 0:
-        return (False, "waktu tidak dapat mundur", akun)
+        return (False, "waktu ga bisa mundur bre", akun)
     else:
         return (True, "waktu maju " + str(jumlah_jam) + " jam", maju_rekursif(akun, jumlah_jam))
 
@@ -504,10 +504,10 @@ def pilih_menu_awal(daftar_akun, pilihan):
     elif pilihan == "2":
         return first_menu(login_menu(daftar_akun))
     elif pilihan == "0":
-        print("Sampai jumpa.")
+        print("Sampai jumpa bre.")
         return daftar_akun
     else:
-        print("Pilihan tidak valid.")
+        print("Pilihannya Ga valid bre.")
         return first_menu(daftar_akun)
 
 
@@ -518,7 +518,7 @@ def register_menu(daftar_akun):
 
 def proses_register(daftar_akun, id_akun, nama):
     if id_akun is None:
-        print("ID harus berupa angka.")
+        print("ID harus berupa angka bre.")
         return daftar_akun
     else:
         return lapor(registrasi(daftar_akun, id_akun, nama))
@@ -531,7 +531,7 @@ def login_menu(daftar_akun):
 
 def proses_login(daftar_akun, id_akun):
     if id_akun is None:
-        print("ID harus berupa angka.")
+        print("ID harus berupa angka bre.")
         return daftar_akun
     else:
         return masuk_akun(daftar_akun, login(daftar_akun, id_akun))
@@ -591,7 +591,7 @@ def pilih_info_menu(akun, pilihan):
     elif pilihan == "0":
         return akun
     else:
-        print("Pilihan tidak valid.")
+        print("Pilihannya Ga valid bre.")
         return info_menu(akun)
 
 
@@ -609,7 +609,7 @@ def pilih_chat_menu(akun, pilihan):
     elif pilihan == "0":
         return akun
     else:
-        print("Pilihan tidak valid.")
+        print("Pilihannya Ga valid bre.")
         return chat_menu(akun)
 
 def tampil_chat(hasil):
@@ -635,12 +635,12 @@ def pilih_payment_menu(akun, pilihan):
     elif pilihan == "0":
         return akun
     else:
-        print("Pilihan tidak valid.")
+        print("Pilihannya Ga valid bre.")
         return payment_menu(akun)
 
 def proses_bayar(akun, nominal):
     if nominal is None:
-        print("Nominal harus berupa angka.")
+        print("Nominalnya Harus angka bre.")
         return akun
     else:
         return lapor(aktivasi_premium(akun, nominal, status_berhasil()))
@@ -662,7 +662,7 @@ def pilih_kupon_menu(akun, pilihan):
     elif pilihan == "0":
         return akun
     else:
-        print("Pilihan tidak valid.")
+        print("Pilihannya Ga valid bre.")
         return kupon_menu(akun)
 
 
@@ -680,12 +680,12 @@ def pilih_maju_menu(akun, pilihan):
     elif pilihan == "0":
         return akun
     else:
-        print("Pilihan tidak valid.")
+        print("Pilihannya Ga valid bre.")
         return maju_menu(akun)
 
 def proses_maju(akun, jam):
     if jam is None:
-        print("Jumlah jam harus berupa angka.")
+        print("Jumlah jam harus berupa angka bre.")
         return akun
     else:
         return lapor(maju(akun, jam))
